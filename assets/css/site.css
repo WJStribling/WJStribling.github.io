@@ -312,3 +312,12 @@ h1,h2,h3,p,figure{margin:0;padding:0}
   .tm-list{gap:36px}
   .contact{padding-top:80px}
 }
+
+/* ---------- The Screenwriting Miscellany mark (coaching pages) ---------- */
+.co-lab{grid-column:1/span 3}
+.co-lab .pg-lab{grid-column:auto}
+.sm-mark{margin-top:6px;font-size:15px;line-height:1.4;font-style:italic;font-weight:300;color:var(--muted)}
+.sm-foot{margin-top:20px;text-align:center;font-family:var(--mono);font-size:10px;line-height:1.6;letter-spacing:.06em;color:var(--soft)}
+@media (max-width:900px){
+  .sm-foot{text-align:left;padding:0 var(--gutter)}
+}
