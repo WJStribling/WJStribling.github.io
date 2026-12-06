@@ -52,3 +52,43 @@
       .then(function () { button.disabled = false; });
   });
 })();
+
+/* Structural Integrity download: log name and email to the Google Sheet,
+   then show the download links in place. */
+(function () {
+  var form = document.getElementById('si-form');
+  if (!form) return;
+  var status = document.getElementById('si-status');
+  var files = document.getElementById('si-files');
+  var button = form.querySelector('button[type=submit]');
+
+  function reveal() {
+    form.hidden = true;
+    document.getElementById('si-intro').hidden = true;
+    files.hidden = false;
+    status.className = 'x-p inq-status ok';
+    files.parentNode.insertBefore(status, files);
+    status.textContent = 'Thanks. Your downloads are ready.';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form._honey.value) return;
+    status.className = 'x-p inq-status';
+    status.textContent = 'One moment...';
+    button.disabled = true;
+
+    fetch(form.getAttribute('data-endpoint'), {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams(new FormData(form))
+    })
+      .then(reveal)
+      .catch(function () {
+        button.disabled = false;
+        status.className = 'x-p inq-status bad';
+        status.innerHTML = 'Something went wrong. Please try again, or email me at ' +
+          '<a class="inline" href="mailto:williamjstribling@gmail.com">williamjstribling@gmail.com</a>.';
+      });
+  });
+})();

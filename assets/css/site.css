@@ -321,3 +321,10 @@ h1,h2,h3,p,figure{margin:0;padding:0}
 @media (max-width:900px){
   .sm-foot{text-align:left;padding:0 var(--gutter)}
 }
+
+/* ---------- Structural Integrity download ---------- */
+.si-files{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.si-files[hidden],.inq-form[hidden]{display:none}
+.si-file{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.si-file-name{font-size:clamp(20px,1.7vw,25px);font-weight:400;letter-spacing:-.01em}
+.si-file:hover .si-file-name{color:var(--accent)}
