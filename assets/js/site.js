@@ -18,13 +18,13 @@
 })();
 
 /* Inquiry form: submit in place so the visitor never leaves the page.
-   Without JS the form still posts normally and lands on /thank-you/. */
+   The form posts to a Google Apps Script that emails the inquiry.
+   Without JS it still posts normally and shows a plain confirmation. */
 (function () {
   var form = document.getElementById('inquiry');
   if (!form) return;
   var status = document.getElementById('inq-status');
   var button = form.querySelector('button[type=submit]');
-  var ajax = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -32,11 +32,10 @@
     status.textContent = 'Sending...';
     button.disabled = true;
 
-    fetch(ajax, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
-    })
+    var data = new URLSearchParams(new FormData(form));
+    data.set('ajax', '1');
+
+    fetch(form.action, { method: 'POST', body: data })
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (String(data.success) !== 'true') throw new Error(data.message || 'failed');
