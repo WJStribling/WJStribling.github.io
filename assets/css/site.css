@@ -129,6 +129,7 @@ h1,h2,h3,p,figure{margin:0;padding:0}
 .pg-lab{grid-column:1/span 3}
 .co-intro{padding:48px 0 0;align-items:baseline}
 .co-intro .pg-title{grid-column:4/span 9}
+.co-open{grid-column:4/span 9;margin-top:36px}
 .co-body{padding:96px 0 0}
 .co-text{grid-column:4/span 6;display:flex;flex-direction:column;gap:28px}
 .co-text .x-p{font-size:clamp(18px,1.5vw,21px);line-height:1.6;color:var(--ink2)}
@@ -284,6 +285,7 @@ h1,h2,h3,p,figure{margin:0;padding:0}
   .mv-cta-link{justify-self:start}
 
   .co-intro{padding-top:24px}
+  .co-open{margin-top:8px}
   .co-body{padding-top:48px}
   .co-text .sub{margin-top:12px}
   .co-work{margin-top:72px;padding:40px 0}
